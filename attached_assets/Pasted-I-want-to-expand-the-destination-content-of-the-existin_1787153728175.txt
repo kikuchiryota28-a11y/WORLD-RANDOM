@@ -1,0 +1,240 @@
+I want to expand the destination content of the existing WORLD RANDOM app.
+
+IMPORTANT:
+Do NOT redesign the existing UI.
+Do NOT change the current visual style, layout, typography, animations, or core user experience unless absolutely necessary.
+
+The current design is already good.
+Focus this task on improving the destination dataset and increasing the number of destinations.
+
+# GOAL
+
+Expand WORLD RANDOM to approximately 100 cities.
+
+The app should feel like a genuine global discovery experience, not a list of only famous tourist destinations.
+
+The destinations should include a mix of:
+
+- Familiar cities
+- Unexpected cities
+- Hidden / less-known cities
+
+The user should frequently think:
+
+"Wait, I've never heard of this place."
+
+or:
+
+"Wow, I want to go there."
+
+# IMPORTANT — DO NOT IMPLEMENT THE 100 CITIES YET
+
+First, create a structured proposal for the 100 destinations.
+
+Before modifying the existing dataset, show me the proposed destination list and the information you intend to use for each destination.
+
+For each city, provide:
+
+1. City
+2. Country
+3. Region / continent
+4. Destination type:
+   - Familiar
+   - Unexpected
+   - Hidden
+5. Proposed hero image
+6. Short tagline
+7. One interesting fact
+8. Three "Why visit?" points
+
+Do not blindly generate generic information.
+
+# ACCURACY IS CRITICAL
+
+This is a travel discovery application, so factual accuracy is extremely important.
+
+For every destination, verify that:
+
+- The city actually belongs to the stated country.
+- The hero image actually represents that city or its immediate surroundings.
+- The interesting fact is actually relevant to the city or country and is factually accurate.
+- The "Why visit?" points are genuinely relevant to the destination.
+- Do not confuse landmarks from nearby or completely different cities.
+
+IMPORTANT EXAMPLE:
+
+Do NOT repeat errors such as using the Sydney Opera House as the hero image for Melbourne.
+
+Melbourne and Sydney are different cities.
+
+Every image must be checked for city-location consistency.
+
+If you cannot confidently verify an image or fact, flag it instead of inventing information.
+
+# IMAGE REQUIREMENTS
+
+Use high-quality, visually striking images.
+
+The hero image is one of the most important parts of the app.
+
+Prefer images that communicate the unique character of the destination.
+
+Avoid:
+
+- Generic stock photos
+- Images unrelated to the destination
+- Images of another city
+- Low-resolution images
+- Repetitive images
+- Images that are difficult to identify as belonging to the destination
+
+Where possible, use legally usable / properly licensed image sources appropriate for a public web project.
+
+# GLOBAL DISTRIBUTION
+
+Do not make the list overwhelmingly European or North American.
+
+Aim for broad global representation.
+
+Use approximately:
+
+Europe: 25
+Asia: 20
+North America: 15
+South America: 12
+Africa: 15
+Oceania: 8
+Other / adjustment: 5
+
+These numbers are guidelines, not strict mathematical requirements.
+
+Prioritize interesting destinations and geographic diversity.
+
+# DESTINATION MIX
+
+Aim for approximately:
+
+30% Familiar
+50% Unexpected
+20% Hidden
+
+The exact numbers do not need to be perfect.
+
+The important thing is that WORLD RANDOM should not feel like:
+
+"Top 100 tourist cities."
+
+It should feel like:
+
+"Randomly discovering interesting places around the world."
+
+# CONTENT STYLE
+
+Keep the writing concise, elegant, and intriguing.
+
+Avoid Wikipedia-style paragraphs.
+
+Example:
+
+City:
+Reykjavík
+
+Country:
+Iceland
+
+Tagline:
+"A colorful capital shaped by fire and ice."
+
+Did you know?
+One short, accurate and genuinely interesting fact.
+
+Why visit?
+- Northern lights
+- Geothermal pools
+- Volcanic landscapes
+
+The content should make the user curious rather than overwhelm them with information.
+
+# DATA STRUCTURE
+
+Keep the destination data separate from the UI components so that destinations can easily be added, removed, or edited later.
+
+Each destination should follow a consistent structure similar to:
+
+{
+  city,
+  country,
+  flag,
+  region,
+  type,
+  image,
+  tagline,
+  funFact,
+  whyVisit
+}
+
+# RANDOMIZATION
+
+The existing random discovery behavior should remain.
+
+When the user presses:
+
+EXPLORE
+
+or:
+
+DISCOVER ANOTHER
+
+the app should randomly select a destination from the available dataset.
+
+Avoid showing the exact same destination immediately twice in a row if this can be implemented simply.
+
+Do not add complicated recommendation algorithms.
+
+# IMPORTANT PRODUCT PRINCIPLE
+
+Do not add new features.
+
+Do not add:
+
+- Maps
+- Flights
+- Hotels
+- Booking
+- Login
+- Accounts
+- Social features
+- Favorites
+- Comments
+- Ratings
+- Search
+- AI chatbot
+- Points
+- Gamification
+
+The purpose of this task is ONLY:
+
+1. Improve destination accuracy.
+2. Expand the destination dataset to approximately 100 cities.
+3. Maintain the existing polished experience.
+
+# WORKFLOW
+
+STEP 1:
+Analyze the existing destination dataset.
+
+STEP 2:
+Identify any current inaccuracies, especially image/city mismatches.
+
+STEP 3:
+Propose the complete list of approximately 100 destinations.
+
+STEP 4:
+Show the proposed list and flag anything that requires verification.
+
+STEP 5:
+Only after the dataset is reviewed and approved, implement the final dataset into the application.
+
+Do NOT silently invent uncertain facts or images.
+
+Preserve the existing design and UX.
