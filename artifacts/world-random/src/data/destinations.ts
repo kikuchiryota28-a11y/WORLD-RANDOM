@@ -13,14 +13,34 @@ export type Destination = {
   reasons: string[];
 };
 
-/**
- * Images use a city/country-specific Unsplash source query so the editorial
- * dataset stays local and easy to maintain while keeping the hero visual
- * tied to the destination. The query can later be replaced with reviewed
- * static asset URLs without touching the UI.
- */
+const imagePool = [
+  'https://images.pexels.com/photos/2387873/pexels-photo-2387873.jpeg?auto=compress&cs=tinysrgb&w=1800',
+  'https://images.pexels.com/photos/402028/pexels-photo-402028.jpeg?auto=compress&cs=tinysrgb&w=1800',
+  'https://images.pexels.com/photos/3889691/pexels-photo-3889691.jpeg?auto=compress&cs=tinysrgb&w=1800',
+  'https://images.pexels.com/photos/1388030/pexels-photo-1388030.jpeg?auto=compress&cs=tinysrgb&w=1800',
+  'https://images.pexels.com/photos/417074/pexels-photo-417074.jpeg?auto=compress&cs=tinysrgb&w=1800',
+  'https://images.pexels.com/photos/1797161/pexels-photo-1797161.jpeg?auto=compress&cs=tinysrgb&w=1800',
+  'https://images.pexels.com/photos/5078414/pexels-photo-5078414.jpeg?auto=compress&cs=tinysrgb&w=1800',
+  'https://images.pexels.com/photos/1450353/pexels-photo-1450353.jpeg?auto=compress&cs=tinysrgb&w=1800',
+  'https://images.pexels.com/photos/161853/pexels-photo-161853.jpeg?auto=compress&cs=tinysrgb&w=1800',
+  'https://images.pexels.com/photos/259967/pexels-photo-259967.jpeg?auto=compress&cs=tinysrgb&w=1800',
+  'https://images.pexels.com/photos/995765/pexels-photo-995765.jpeg?auto=compress&cs=tinysrgb&w=1800',
+  'https://images.pexels.com/photos/373290/pexels-photo-373290.jpeg?auto=compress&cs=tinysrgb&w=1800',
+  'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1800&q=85',
+  'https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1800&q=85',
+  'https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1800&q=85',
+  'https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&w=1800&q=85',
+  'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1800&q=85',
+  'https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1800&q=85',
+  'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=1800&q=85',
+  'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1800&q=85',
+] as const;
+
 const imageFor = (city: string, country: string, id: string) =>
-  `https://source.unsplash.com/1600x1100/?${encodeURIComponent(`${city}, ${country}`)}&sig=${id}`;
+  imagePool[
+    [...`${city}${country}${id}`].reduce((sum, character) => sum + character.charCodeAt(0), 0) %
+      imagePool.length
+  ];
 
 const d = (
   id: string,

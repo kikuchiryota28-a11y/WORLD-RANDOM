@@ -1,0 +1,1 @@
+- [Stable image sources](image-source-quirk.md) — Prefer direct reviewed CDN assets; query-based Unsplash source URLs can return 503 in preview.
