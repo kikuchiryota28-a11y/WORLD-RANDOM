@@ -1,0 +1,304 @@
+I want to finalize and implement the 100-city destination dataset for the existing WORLD RANDOM app.
+
+IMPORTANT:
+Do NOT redesign the existing UI.
+Do NOT change the current visual style, typography, spacing, animations, navigation, or overall UX.
+
+The current design is already good.
+This task is focused on:
+1. Auditing the destination data
+2. Correcting inaccuracies
+3. Ensuring image/city accuracy
+4. Implementing exactly 100 high-quality destinations
+
+==================================================
+1. FINAL DATASET SIZE
+==================================================
+
+The final application must contain EXACTLY 100 unique destinations.
+
+Number them internally from 1–100 so there is no ambiguity.
+
+Do not accidentally add duplicates.
+
+==================================================
+2. GEOGRAPHIC DIVERSITY
+==================================================
+
+Use the existing proposed list as the starting point.
+
+Aim for broad global representation.
+
+Target approximately:
+
+Europe: 25
+Asia: 22
+North America: 16
+South America: 12
+Africa: 16
+Oceania: 8
+Arctic / cross-region: 1
+
+These are approximate targets, not rigid requirements.
+
+The most important requirement is that the final 100 destinations feel genuinely global and interesting.
+
+Do not turn the list into a "Top 100 tourist cities" list.
+
+Maintain a mixture of:
+
+Approximately 30% Familiar
+Approximately 50% Unexpected
+Approximately 20% Hidden
+
+Prioritize discovery and geographic diversity.
+
+==================================================
+3. SOURCE LIST
+==================================================
+
+Use the following destination list as the starting point:
+
+[PASTE THE 100-CITY LIST FROM THE PREVIOUS MESSAGE HERE]
+
+You may replace individual destinations if necessary to improve accuracy, geographic balance, or image quality.
+
+==================================================
+4. FACTUAL ACCURACY AUDIT
+==================================================
+
+Before implementing each destination, verify:
+
+- City name
+- Country
+- Region / continent
+- Historical information
+- Geographic information
+- Cultural information
+- "Why visit?" information
+
+Do not invent facts.
+
+Do not use vague claims such as "one of the oldest" unless the statement is defensible.
+
+If a fact is uncertain, replace it with a simpler, well-established fact.
+
+Keep facts short and readable.
+
+The goal is not to create encyclopedia entries.
+
+==================================================
+5. HERO IMAGE ACCURACY — VERY IMPORTANT
+==================================================
+
+Every destination must have a high-quality hero image that actually represents that destination.
+
+This is one of the most important quality requirements.
+
+If the destination is:
+
+Melbourne, Australia
+
+the image should clearly be Melbourne.
+
+DO NOT use Sydney Opera House.
+
+If the destination is:
+
+Yogyakarta, Indonesia
+
+do not simply use a photograph of Borobudur as though Borobudur were inside Yogyakarta city.
+
+If using a nearby attraction is necessary, make the relationship explicit.
+
+However, whenever possible, prefer an image that is clearly from the actual destination city.
+
+Pay special attention to:
+
+- Melbourne
+- Yogyakarta
+- Mandalay
+- Bishkek
+- Longyearbyen
+- Victoria, Seychelles
+- Any destination where the proposed image may actually belong to a nearby city or region
+
+Replace any questionable image.
+
+Do not use generic stock images that could represent any city.
+
+Prefer visually distinctive images that communicate the character of the destination.
+
+Use legally usable / appropriately licensed image sources suitable for a public web project.
+
+==================================================
+6. CONTENT FORMAT
+==================================================
+
+Every destination should follow the same structure:
+
+{
+  city,
+  country,
+  flag,
+  region,
+  type,
+  image,
+  tagline,
+  funFact,
+  whyVisit
+}
+
+Where:
+
+type = Familiar / Unexpected / Hidden
+
+Example:
+
+City:
+Reykjavík
+
+Country:
+Iceland
+
+Tagline:
+A colorful capital shaped by fire and ice.
+
+Fun fact:
+One short, accurate and interesting fact.
+
+Why visit:
+- Geothermal pools
+- Northern lights
+- Volcanic landscapes
+
+Keep all text concise.
+
+Avoid long paragraphs.
+
+==================================================
+7. DESIGN PRESERVATION
+==================================================
+
+Do not redesign the existing application.
+
+Preserve:
+
+- Current color palette
+- Current typography
+- Current spacing
+- Current cards
+- Current hero layout
+- Current animations
+- Current buttons
+- Current welcome screen
+- Current destination screen
+
+The existing design is already working well.
+
+Only make small UI adjustments if required for the 100 destinations to display correctly.
+
+==================================================
+8. RANDOM DISCOVERY
+==================================================
+
+Keep the existing random destination functionality.
+
+When the user presses:
+
+EXPLORE
+
+or:
+
+DISCOVER ANOTHER
+
+select a random destination from the 100-city dataset.
+
+Avoid displaying the exact same destination twice in a row.
+
+Do not add a complicated recommendation system.
+
+The core experience remains:
+
+OPEN
+→ EXPLORE
+→ DISCOVER A CITY
+→ LEARN SOMETHING
+→ DISCOVER ANOTHER
+
+==================================================
+9. IMAGE + CITY VALIDATION
+==================================================
+
+Before finalizing the dataset, perform a final consistency check:
+
+City ↔ Country
+City ↔ Image
+City ↔ Fact
+City ↔ Why Visit
+
+If any relationship is questionable:
+
+FIX IT.
+
+Do not leave questionable content simply because it looks visually attractive.
+
+Accuracy is more important than having a beautiful but incorrect image.
+
+==================================================
+10. IMPLEMENTATION
+==================================================
+
+After completing the audit, immediately implement the corrected final dataset into the application.
+
+Do not stop after giving me a list.
+
+The final application must actually contain all 100 destinations.
+
+Make sure:
+
+- All 100 destinations load correctly.
+- Images load correctly.
+- No broken image URLs.
+- No duplicate destination IDs.
+- No duplicate cities.
+- Random selection works.
+- The UI does not break with any destination.
+- Long city names do not overflow.
+- Country names display correctly.
+- Mobile layout remains polished.
+- Discover Another works across the full dataset.
+
+==================================================
+11. FINAL VERIFICATION
+==================================================
+
+After implementation, perform a final automated/content check.
+
+Report:
+
+A. Exactly how many destinations are implemented
+B. Geographic distribution
+C. Familiar / Unexpected / Hidden distribution
+D. Which destinations were replaced from the original proposal
+E. Which facts were corrected
+F. Which hero images were changed
+G. Any remaining uncertainties
+
+The final result should be:
+
+EXACTLY 100 destinations
++
+ACCURATE CONTENT
++
+CITY-SPECIFIC HERO IMAGES
++
+GLOBAL DIVERSITY
++
+EXISTING POLISHED UI
+
+Do not add unrelated features.
+
+Do not redesign the product.
+
+Build and verify the final 100-city version now.

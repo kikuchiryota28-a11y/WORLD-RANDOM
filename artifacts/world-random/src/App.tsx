@@ -54,7 +54,7 @@ function App() {
           <div className="destination-photo">
             <span className="photo-note">A VIEW FROM SOMEWHERE / 01</span>
             <img data-testid="img-destination" src={destination.image} alt={`${destination.city}, ${destination.country}`} />
-            <span className="photo-index">NO. {String(destinations.findIndex((item) => item.id === destination.id) + 1).padStart(2, '0')} / 12</span>
+              <span className="photo-index">NO. {String(destinations.findIndex((item) => item.id === destination.id) + 1).padStart(2, '0')} / {destinations.length}</span>
           </div>
           <div className="destination-info">
             <header className="info-header">
@@ -108,7 +108,7 @@ function App() {
         </div>
         <div className="welcome-footer">
           <span>Curiosity, by chance</span>
-          <span>12 places to begin</span>
+          <span>{destinations.length} places to begin</span>
         </div>
       </section>
     </main>
