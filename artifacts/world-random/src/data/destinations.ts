@@ -1,0 +1,133 @@
+export type Destination = {
+  id: string;
+  city: string;
+  country: string;
+  flag: string;
+  image: string;
+  tagline: string;
+  fact: string;
+  reasons: string[];
+};
+
+export const destinations: Destination[] = [
+  {
+    id: 'reykjavik',
+    city: 'Reykjavík',
+    country: 'Iceland',
+    flag: '🇮🇸',
+    image: 'https://images.pexels.com/photos/2387873/pexels-photo-2387873.jpeg?auto=compress&cs=tinysrgb&w=1800',
+    tagline: 'where the earth is still speaking',
+    fact: 'Reykjavík is heated almost entirely by geothermal energy drawn from beneath the island.',
+    reasons: ['Warm up in a city pool beneath a wide sky', 'Watch the light change over Faxaflói Bay', 'Follow the smell of cinnamon into a quiet bakery'],
+  },
+  {
+    id: 'kyoto',
+    city: 'Kyoto',
+    country: 'Japan',
+    flag: '🇯🇵',
+    image: 'https://images.pexels.com/photos/402028/pexels-photo-402028.jpeg?auto=compress&cs=tinysrgb&w=1800',
+    tagline: 'a thousand years in the hush',
+    fact: 'Kyoto was Japan’s capital for more than one thousand years, until 1868.',
+    reasons: ['Walk the Philosopher’s Path before breakfast', 'Find a lantern-lit bar in Gion', 'Listen for the bell at dusk'],
+  },
+  {
+    id: 'marrakech',
+    city: 'Marrakech',
+    country: 'Morocco',
+    flag: '🇲🇦',
+    image: 'https://images.pexels.com/photos/3889691/pexels-photo-3889691.jpeg?auto=compress&cs=tinysrgb&w=1800',
+    tagline: 'terracotta, mint, and midnight',
+    fact: 'The red pigment in Marrakech’s walls comes from local clay, giving the city its rose-colored glow.',
+    reasons: ['Lose an afternoon in the medina', 'Drink mint tea on a tiled rooftop', 'Let the souks choose your evening'],
+  },
+  {
+    id: 'lisbon',
+    city: 'Lisbon',
+    country: 'Portugal',
+    flag: '🇵🇹',
+    image: 'https://images.pexels.com/photos/1388030/pexels-photo-1388030.jpeg?auto=compress&cs=tinysrgb&w=1800',
+    tagline: 'sun-washed at the edge of the map',
+    fact: 'Lisbon is built across seven hills, each one opening to a different view of the Tagus.',
+    reasons: ['Take the long way up Alfama', 'Order a pastel still warm from the oven', 'Watch the city turn gold from a miradouro'],
+  },
+  {
+    id: 'queenstown',
+    city: 'Queenstown',
+    country: 'New Zealand',
+    flag: '🇳🇿',
+    image: 'https://images.pexels.com/photos/417074/pexels-photo-417074.jpeg?auto=compress&cs=tinysrgb&w=1800',
+    tagline: 'small town, outsized horizon',
+    fact: 'Queenstown sits beside Lake Wakatipu, whose water level rises and falls in a gentle natural rhythm.',
+    reasons: ['Take the first trail out of town', 'Swim your feet in a glacial lake', 'Stay until the mountains go violet'],
+  },
+  {
+    id: 'matera',
+    city: 'Matera',
+    country: 'Italy',
+    flag: '🇮🇹',
+    image: 'https://images.pexels.com/photos/1797161/pexels-photo-1797161.jpeg?auto=compress&cs=tinysrgb&w=1800',
+    tagline: 'a city carved into the evening',
+    fact: 'Matera’s ancient cave dwellings were inhabited continuously for thousands of years.',
+    reasons: ['Wake among the Sassi caves', 'Cross the ravine to a rock church', 'Eat bread made from an old local grain'],
+  },
+  {
+    id: 'cartagena',
+    city: 'Cartagena',
+    country: 'Colombia',
+    flag: '🇨🇴',
+    image: 'https://images.pexels.com/photos/5078414/pexels-photo-5078414.jpeg?auto=compress&cs=tinysrgb&w=1800',
+    tagline: 'colour with a saltwater pulse',
+    fact: 'Cartagena’s historic centre is protected by one of the most extensive fortifications in South America.',
+    reasons: ['Follow bougainvillea through the old city', 'Eat ceviche by the sea wall', 'Dance when the street musicians arrive'],
+  },
+  {
+    id: 'istanbul',
+    city: 'Istanbul',
+    country: 'Türkiye',
+    flag: '🇹🇷',
+    image: 'https://images.pexels.com/photos/1450353/pexels-photo-1450353.jpeg?auto=compress&cs=tinysrgb&w=1800',
+    tagline: 'one foot in each world',
+    fact: 'Istanbul is the only city in the world that sits on two continents: Europe and Asia.',
+    reasons: ['Cross the Bosphorus at blue hour', 'Share a table of small plates', 'Count the domes from a ferry deck'],
+  },
+  {
+    id: 'tbilisi',
+    city: 'Tbilisi',
+    country: 'Georgia',
+    flag: '🇬🇪',
+    image: 'https://images.pexels.com/photos/161853/tbilisi-georgia-city-landscape-river-161853.jpeg?auto=compress&cs=tinysrgb&w=1800',
+    tagline: 'warm balconies, wild edges',
+    fact: 'Tbilisi’s name comes from the Georgian word for warm, a nod to its sulphur springs.',
+    reasons: ['Soak beneath the old town', 'Drink wine made in a clay vessel', 'Take the cable car up to the fortress'],
+  },
+  {
+    id: 'cusco',
+    city: 'Cusco',
+    country: 'Peru',
+    flag: '🇵🇪',
+    image: 'https://images.pexels.com/photos/259967/pexels-photo-259967.jpeg?auto=compress&cs=tinysrgb&w=1800',
+    tagline: 'where stone remembers everything',
+    fact: 'Cusco was once the capital of the Inca Empire and is shaped like a puma on old maps.',
+    reasons: ['Let the altitude slow the day', 'Look closely at Inca stonework', 'Take the early train into the mountains'],
+  },
+  {
+    id: 'melbourne',
+    city: 'Melbourne',
+    country: 'Australia',
+    flag: '🇦🇺',
+    image: 'https://images.pexels.com/photos/995765/pexels-photo-995765.jpeg?auto=compress&cs=tinysrgb&w=1800',
+    tagline: 'good coffee, stranger weather',
+    fact: 'Melbourne’s famous laneways began as service lanes and are now home to some of its best small rooms.',
+    reasons: ['Choose a lane and keep walking', 'Order coffee like it is a local dialect', 'Find the sea at the end of the tram line'],
+  },
+  {
+    id: 'luang-prabang',
+    city: 'Luang Prabang',
+    country: 'Laos',
+    flag: '🇱🇦',
+    image: 'https://images.pexels.com/photos/373290/pexels-photo-373290.jpeg?auto=compress&cs=tinysrgb&w=1800',
+    tagline: 'slow mornings by the Mekong',
+    fact: 'Luang Prabang is a UNESCO World Heritage site where more than thirty temples sit among old French houses.',
+    reasons: ['Rise with the river mist', 'Climb the hill for a sunset bell', 'Eat sticky rice with your hands'],
+  },
+];

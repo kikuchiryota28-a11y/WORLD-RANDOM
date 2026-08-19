@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "WORLD RANDOM"
+description = "A mobile-first travel discovery experience that introduces people to unexpected cities through a calm, immersive reveal and a local collection of destinations."
+version = "1.0.0"
+id = "artifacts/world-random"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23812
+
+[services.development]
+run = "pnpm --filter @workspace/world-random run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/world-random", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/world-random/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23812"
+BASE_PATH = "/"

@@ -1,0 +1,409 @@
+Build a polished mobile-first web app called WORLD RANDOM.
+
+1. Product concept
+
+WORLD RANDOM is a simple travel discovery experience.
+
+The core idea is:
+
+Discover somewhere unexpected.
+
+The user opens the app, taps Explore, and is randomly introduced to a city somewhere in the world.
+
+The goal is NOT to be a full travel booking website or a detailed travel information service.
+
+The core emotional experience should be:
+
+Expectation → Discovery → Curiosity → “I want to go there” → Discover another place
+
+The app should feel like a tiny spontaneous journey around the world.
+
+⸻
+
+2. Target experience
+
+The app should feel:
+
+* Warm
+* Premium
+* Minimal
+* Adventurous
+* Calm but exciting
+* Travel-focused
+* Visually polished
+
+The design should feel inspired by the level of refinement and simplicity associated with premium products such as Apple, but DO NOT copy Apple’s branding, layouts, logos, or proprietary design elements.
+
+Think:
+
+premium product design + beautiful travel editorial + sense of adventure
+
+Avoid anything that looks like a cheap template, generic AI-generated website, or overly complicated travel website.
+
+⸻
+
+3. Color direction
+
+Use a warm, sophisticated palette.
+
+Primary colors should be approximately:
+
+* Warm ivory / off-white
+* Charcoal
+* Soft beige / sand
+* Muted terracotta or burnt orange as a subtle accent
+
+Do NOT use many bright colors.
+
+Do NOT make the entire interface orange.
+
+The photographs should provide most of the visual color.
+
+Use generous whitespace and strong visual hierarchy.
+
+⸻
+
+4. Typography
+
+Use a modern, highly legible sans-serif font.
+
+Typography should feel premium and editorial.
+
+Use:
+
+* Large, confident destination titles
+* Smaller secondary text
+* Short paragraphs
+* Generous line spacing
+* Clear hierarchy
+
+Do not overcrowd the screen with text.
+
+⸻
+
+5. Screen 1 — Welcome
+
+When the app opens, show a minimal welcome screen.
+
+Display:
+
+WORLD RANDOM
+
+Then a large headline:
+
+Your next adventure awaits.
+
+Then a smaller subtitle:
+
+Discover somewhere unexpected.
+
+Then one prominent primary button:
+
+EXPLORE
+
+The screen should have generous whitespace.
+
+The first impression should feel calm, premium, and intriguing.
+
+Do not add:
+
+* Login
+* Sign up
+* Navigation menu
+* Profile
+* Settings
+* Ads
+* Social features
+
+The user should be able to start immediately.
+
+⸻
+
+6. Explore interaction
+
+When the user presses EXPLORE, transition smoothly into the destination experience.
+
+Do NOT create a casino/gacha-style animation.
+
+Do NOT rapidly cycle through dozens of cities.
+
+Instead, create a subtle transition that feels like opening a door to another part of the world.
+
+A possible transition:
+
+1. Briefly show:
+    WHERE WILL YOU GO?
+2. Fade or smoothly transition into the destination photograph.
+3. Reveal the city and country.
+4. Finish the transition within approximately 1–2 seconds.
+
+The animation should feel elegant and restrained.
+
+If an animation makes the implementation unnecessarily complicated, prioritize smoothness and reliability over complexity.
+
+⸻
+
+7. Destination screen
+
+The destination screen is the most important screen in the app.
+
+Use a large, high-quality destination photograph as the visual hero.
+
+Example destination:
+
+Reykjavík
+Iceland
+
+The photograph should be visually dominant.
+
+Display the destination information in this order:
+
+Hero
+
+Large photograph
+
+City:
+Reykjavík
+
+Country:
+Iceland
+
+⸻
+
+Short introduction
+
+A single short, evocative sentence describing the destination.
+
+Example:
+
+A colorful capital shaped by fire and ice.
+
+Keep this short.
+
+⸻
+
+Did you know?
+
+Create a section titled:
+
+DID YOU KNOW?
+
+Show one concise and interesting fact about the destination.
+
+Keep it to approximately 1–2 short sentences.
+
+Do not turn this into a Wikipedia article.
+
+⸻
+
+Why visit?
+
+Create a section titled:
+
+WHY VISIT?
+
+Show up to 3 concise reasons.
+
+Example:
+
+* Northern lights
+* Geothermal pools
+* Volcanic landscapes
+
+Keep each reason short.
+
+⸻
+
+Main action
+
+At the bottom of the destination experience, show a prominent button:
+
+DISCOVER ANOTHER
+
+Pressing it should randomly select another destination and smoothly transition to it.
+
+⸻
+
+8. Do NOT include these features in v0.1
+
+Keep the product intentionally small.
+
+Do NOT add:
+
+* User accounts
+* Login
+* Sign-up
+* Database
+* Maps
+* Flight information
+* Hotel information
+* Restaurant recommendations
+* Booking
+* Search
+* Favorites
+* Likes
+* Comments
+* Social profiles
+* Points
+* Gamification
+* Rankings
+* Notifications
+* Chat
+* AI chatbot
+* Payment
+* Subscription
+* Ads
+
+The goal is a small, beautiful MVP.
+
+⸻
+
+9. Destination data
+
+For the first prototype, use a small local dataset of approximately 12–15 destinations.
+
+Do not build a complicated external API system.
+
+Each destination should contain:
+
+* city
+* country
+* flag
+* image
+* tagline
+* fun fact
+* three reasons to visit
+
+The random destination should be selected from this local dataset.
+
+The dataset should contain a mixture of:
+
+Familiar destinations
+
+Places users may already know.
+
+Unexpected destinations
+
+Places users may have heard of but do not know much about.
+
+Hidden destinations
+
+Places that feel like genuine discoveries.
+
+The purpose is to create interesting randomness, not mathematically perfect randomness.
+
+Avoid selecting destinations that have no visually interesting content.
+
+⸻
+
+10. Example destination data
+
+Use Reykjavík as the first example.
+
+City:
+Reykjavík
+
+Country:
+Iceland
+
+Flag:
+🇮🇸
+
+Tagline:
+A colorful capital shaped by fire and ice.
+
+Fun fact:
+Use a short, accurate and interesting fact about Reykjavík or Iceland.
+
+Why visit:
+
+* Northern lights
+* Geothermal pools
+* Volcanic landscapes
+
+Use a suitable high-quality image for the prototype, while respecting image licensing and usage rights.
+
+⸻
+
+11. Responsive design
+
+The primary target is a smartphone.
+
+Design mobile-first.
+
+The app must also work reasonably well on desktop screens.
+
+Make sure:
+
+* Text never overflows
+* Images maintain good aspect ratios
+* Buttons are easy to tap
+* Content remains readable
+* Sections have comfortable spacing
+* The destination experience feels immersive on a phone
+
+⸻
+
+12. UX principles
+
+Prioritize:
+
+Beautiful photography
+Typography
+Whitespace
+Smooth transitions
+Clear hierarchy
+Simplicity
+
+The user should never feel overwhelmed.
+
+The app should make the user think:
+
+“Where will I end up next?”
+
+rather than:
+
+“How many features does this app have?”
+
+⸻
+
+13. Technical principles
+
+Keep the implementation simple and maintainable.
+
+Use a local destination dataset for v0.1.
+
+Do not introduce unnecessary APIs, authentication systems, databases, or backend infrastructure.
+
+Structure the code so that destinations can easily be added later.
+
+Separate destination data from UI components where practical.
+
+The app should be functional, not just a static mockup.
+
+The following interactions must actually work:
+
+1. App loads
+2. Welcome screen appears
+3. EXPLORE button works
+4. A random destination appears
+5. Destination content renders correctly
+6. DISCOVER ANOTHER selects another destination
+7. Destination transitions work smoothly
+8. The app works on mobile
+
+⸻
+
+14. Important constraint
+
+Do NOT add features simply because they seem useful.
+
+Do NOT redesign the concept into a generic travel website.
+
+Do NOT add unnecessary UI elements.
+
+If something is ambiguous, choose the simpler solution that preserves the core experience:
+
+Discover somewhere unexpected.
+
+Build the first polished MVP now.

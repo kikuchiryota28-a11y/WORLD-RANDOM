@@ -1,10 +1,11 @@
-# [Project name]
+# WORLD RANDOM
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+WORLD RANDOM is a mobile-first travel discovery experience that reveals an unexpected city through a calm, immersive one-tap journey.
 
 ## Run & Operate
 
 - `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
+- `pnpm --filter @workspace/world-random run dev` — run the WORLD RANDOM web app
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
@@ -22,15 +23,22 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/world-random/src/App.tsx` — the welcome, reveal, and destination experience
+- `artifacts/world-random/src/data/destinations.ts` — the local destination source of truth
+- `artifacts/world-random/src/index.css` — the visual theme, responsive layout, and motion
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- The first version is intentionally frontend-only; destinations are local so the discovery loop stays instant and maintainable.
+- The reveal uses a restrained timed transition rather than rapid random cycling to preserve the feeling of opening a door to somewhere new.
+- Destination selection avoids repeating the current place whenever another option is available.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+- A minimal welcome screen invites the user to explore without accounts or setup.
+- A short reveal transitions into a visually dominant destination experience.
+- Each destination includes a city, country, flag, tagline, fact, and three concise reasons to visit.
+- “Discover another” returns the user to the same loop with a different destination.
 
 ## User preferences
 
