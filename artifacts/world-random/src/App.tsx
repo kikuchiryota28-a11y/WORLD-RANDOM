@@ -24,9 +24,12 @@ function App() {
 
   const chooseDestination = () => {
     const available = destination
-      ? destinations.filter((item) => item.id !== destination.id)
-      : destinations;
-    const next = destination ? available[Math.floor(Math.random() * available.length)] : destinations[0];
+      ? destinations.filter((item) => item.id !== destination.id && item.image)
+      : destinations.filter((item) => item.image);
+    const next = destination ? available[Math.floor(Math.random() * available.length)] : available[0];
+    if (!next) {
+      return;
+    }
     setDestination(next);
     setPhase('revealing');
     timerRef.current = window.setTimeout(() => setPhase('destination'), 1350);

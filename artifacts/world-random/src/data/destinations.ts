@@ -18,7 +18,13 @@ export type Destination = {
 // Test phase: an image is present only when this exact destination ID has an
 // explicit entry in image-map.ts. There is intentionally no fallback pool,
 // query URL, random selection, or country-level substitution.
-const imageFor = (id: string) => destinationImages[id]?.image ?? '';
+export const imageFor = (id: string, city: string, country: string) => {
+  const reference = destinationImages[id];
+  if (!reference || reference.city !== city || reference.country !== country) {
+    return '';
+  }
+  return reference.image;
+};
 
 const d = (
   id: string,
@@ -37,7 +43,7 @@ const d = (
   flag,
   region,
   type,
-  image: imageFor(id),
+  image: imageFor(id, city, country),
   tagline,
   fact,
   reasons,
