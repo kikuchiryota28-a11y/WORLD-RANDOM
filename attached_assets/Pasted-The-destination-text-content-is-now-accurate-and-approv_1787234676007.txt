@@ -1,0 +1,143 @@
+The destination text/content is now accurate and approved.
+
+Do NOT change any city names, countries, taglines, facts, or "Why visit?" content.
+
+The ONLY remaining problem is the hero images.
+
+The current images are sometimes incorrect or unrelated to the stated city.
+
+For example, Melbourne may receive an image of Sydney.
+
+I want to fix the IMAGE SYSTEM, not the destination content.
+
+==================================================
+IMAGE ACCURACY IS NOW THE PRIORITY
+==================================================
+
+Every city must have a city-specific hero image.
+
+The image must visually represent the actual destination city.
+
+Examples:
+
+Melbourne → Melbourne
+Sydney → Sydney
+Reykjavík → Reykjavík
+Lisbon → Lisbon
+
+Do NOT substitute a famous landmark from another city simply because it is in the same country.
+
+Do NOT use a generic country-level image when the destination is a specific city.
+
+Do NOT use nearby attractions as the city image unless the relationship is extremely clear.
+
+==================================================
+IMPORTANT: STOP USING AI JUDGMENT TO RANDOMLY SELECT IMAGES
+==================================================
+
+Do not simply ask an AI model to choose an image that "looks like" the city.
+
+Instead, create an explicit image mapping for every destination.
+
+Each destination should have its own fixed image URL/reference.
+
+Example:
+
+{
+  city: "Melbourne",
+  country: "Australia",
+  image: "EXACT_MELBOURNE_IMAGE_URL"
+}
+
+The image should not change randomly between sessions.
+
+==================================================
+IMAGE SOURCE
+==================================================
+
+Use a reliable image source suitable for a public web project.
+
+If possible, use an image API or image database that supports searching by specific city names.
+
+Search using the exact city name + country.
+
+For example:
+
+"Melbourne Australia"
+
+rather than:
+
+"Australia"
+
+and:
+
+"Yogyakarta Indonesia"
+
+rather than:
+
+"Indonesia"
+
+The exact city must be part of the image search query.
+
+==================================================
+VALIDATION
+==================================================
+
+For every one of the 100 destinations:
+
+1. Identify the city.
+2. Identify the country.
+3. Search specifically for that city.
+4. Select a high-quality image that clearly represents the city.
+5. Store the selected image as a fixed reference.
+6. Do not dynamically select a different image every time.
+
+If you cannot confidently identify a city-specific image, use a simple fallback image that is clearly associated with the city rather than an unrelated famous landmark.
+
+==================================================
+DO NOT MODIFY
+==================================================
+
+Do NOT change:
+
+- City names
+- Countries
+- Facts
+- Taglines
+- Why visit
+- Destination categories
+- Geographic distribution
+- Existing UI
+- Existing animations
+- Existing UX
+
+Only replace and improve the hero images and the image-loading system.
+
+==================================================
+FINAL CHECK
+==================================================
+
+After implementing the new image system, inspect all 100 destinations.
+
+Create a verification report:
+
+City | Image selected | Why it represents the city
+
+Pay special attention to:
+
+Melbourne
+Yogyakarta
+Mandalay
+Bishkek
+Longyearbyen
+Victoria, Seychelles
+
+Do not report the task as complete until the image mapping for all 100 destinations is fixed and stable.
+
+The final goal is:
+
+100 accurate destination records
++
+100 stable city-specific hero images
++
+existing UI unchanged.
