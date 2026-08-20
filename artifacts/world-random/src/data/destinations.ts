@@ -1,3 +1,5 @@
+import { destinationImages } from './image-map';
+
 export type DestinationType = 'Familiar' | 'Unexpected' | 'Hidden';
 
 export type Destination = {
@@ -37,6 +39,7 @@ const imagePool = [
 ] as const;
 
 const imageFor = (city: string, country: string, id: string) =>
+  destinationImages[id]?.image ??
   imagePool[
     [...`${city}${country}${id}`].reduce((sum, character) => sum + character.charCodeAt(0), 0) %
       imagePool.length
