@@ -1,60 +1,121 @@
-/**
- * Test image mapping system.
- *
- * Every entry is an explicit city ID -> fixed image reference association.
- * This file deliberately contains only the five requested test destinations.
- * No search query, AI selection, country image, or fallback is used.
- */
-export type ImageReference = {
-  city: string;
-  country: string;
-  image: string;
-  sourcePage: string;
-};
+/** Explicit, static city image mapping for all 100 destination records. */
+export type ImageReference = { city: string; country: string; image: string; sourcePage: string; };
 
-export const destinationImages: Record<string, ImageReference> = {
-  reykjavik: {
-    city: 'Reykjavík',
-    country: 'Iceland',
-    image:
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Reykjav%C3%ADk%2C_view_from_Hallgr%C3%ADmskirkja_%282%29.jpg/3840px-Reykjav%C3%ADk%2C_view_from_Hallgr%C3%ADmskirkja_%282%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail',
-    sourcePage: 'https://en.wikipedia.org/wiki/Reykjav%C3%ADk',
-  },
-  melbourne: {
-    city: 'Melbourne',
-    country: 'Australia',
-    image:
-      'https://upload.wikimedia.org/wikipedia/commons/7/74/Melbourne_skyline_sor.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled',
-    sourcePage: 'https://en.wikipedia.org/wiki/Melbourne',
-  },
-  kyoto: {
-    city: 'Kyoto',
-    country: 'Japan',
-    image:
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Kyoto%2C_Japan_%2849667780482%29.jpg/3840px-Kyoto%2C_Japan_%2849667780482%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail',
-    sourcePage: 'https://en.wikipedia.org/wiki/Kyoto',
-  },
-  'new-york-city': {
-    city: 'New York City',
-    country: 'United States',
-    image:
-      'https://upload.wikimedia.org/wikipedia/commons/7/7a/View_of_Empire_State_Building_from_Rockefeller_Center_New_York_City_dllu_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original',
-    sourcePage: 'https://en.wikipedia.org/wiki/New_York_City',
-  },
-  marrakech: {
-    city: 'Marrakech',
-    country: 'Morocco',
-    image:
-      'https://upload.wikimedia.org/wikipedia/commons/9/9c/Pavillon_Menarag%C3%A4rten.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original',
-    sourcePage: 'https://en.wikipedia.org/wiki/Marrakesh',
-  },
-} as const;
+const fixedImageRecords = [
+  {"id":"reykjavik","city":"Reykjavík","country":"Iceland","image":"https://upload.wikimedia.org/wikipedia/commons/0/04/Reykjav%C3%ADk%2C_view_from_Hallgr%C3%ADmskirkja_%282%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Reykjav%C3%ADk"},
+  {"id":"kyoto","city":"Kyoto","country":"Japan","image":"https://upload.wikimedia.org/wikipedia/commons/6/6b/Kyoto%2C_Japan_%2849667780482%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Kyoto"},
+  {"id":"lisbon","city":"Lisbon","country":"Portugal","image":"https://upload.wikimedia.org/wikipedia/commons/f/f2/Lisboa_-_Portugal_%2852597836992%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Lisbon"},
+  {"id":"matera","city":"Matera","country":"Italy","image":"https://upload.wikimedia.org/wikipedia/commons/7/7f/Matera_-_View_from_Sant%27Agostino.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Matera"},
+  {"id":"tbilisi","city":"Tbilisi","country":"Georgia","image":"https://upload.wikimedia.org/wikipedia/commons/4/45/View_of_Tbilisi_from_Tabori_Church_2023-10-08-2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Tbilisi"},
+  {"id":"ljubljana","city":"Ljubljana","country":"Slovenia","image":"https://upload.wikimedia.org/wikipedia/commons/c/c7/Ljubljana_Old_Town%2C_Slovenia_%28Old_Camera%29_%2833286165680%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Ljubljana"},
+  {"id":"kotor","city":"Kotor","country":"Montenegro","image":"https://upload.wikimedia.org/wikipedia/commons/2/26/20090719_Crkva_Gospa_od_Zdravlja_Kotor_Bay_Montenegro.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Kotor"},
+  {"id":"bergen","city":"Bergen","country":"Norway","image":"https://upload.wikimedia.org/wikipedia/commons/3/3b/Bergen_panorama_at_night_-_panoramio_%281%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Bergen"},
+  {"id":"bologna","city":"Bologna","country":"Italy","image":"https://upload.wikimedia.org/wikipedia/commons/d/dd/Torri_di_Bologna%2C_Bologna.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Bologna"},
+  {"id":"sarajevo","city":"Sarajevo","country":"Bosnia and Herzegovina","image":"https://upload.wikimedia.org/wikipedia/commons/e/e3/Sarajevo_City_Panorama.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Sarajevo"},
+  {"id":"valletta","city":"Valletta","country":"Malta","image":"https://upload.wikimedia.org/wikipedia/commons/b/b7/St_Sebastian_Curtain_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Valletta"},
+  {"id":"porto","city":"Porto","country":"Portugal","image":"https://upload.wikimedia.org/wikipedia/commons/e/e5/Puente_Don_Luis_I%2C_Oporto%2C_Portugal%2C_2012-05-09%2C_DD_13.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Porto"},
+  {"id":"tallinn","city":"Tallinn","country":"Estonia","image":"https://upload.wikimedia.org/wikipedia/commons/7/70/Raekoja_plats_at_night.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Tallinn"},
+  {"id":"gdansk","city":"Gdańsk","country":"Poland","image":"https://upload.wikimedia.org/wikipedia/commons/8/81/Calle_Dlugie_Pobrzeze%2C_Gdansk%2C_Polonia%2C_2013-05-20%2C_DD_06.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Gda%C5%84sk"},
+  {"id":"riga","city":"Riga","country":"Latvia","image":"https://upload.wikimedia.org/wikipedia/commons/2/2f/Riga_%2833844464828%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Riga"},
+  {"id":"cadiz","city":"Cádiz","country":"Spain","image":"https://upload.wikimedia.org/wikipedia/commons/3/35/Cadiz_aerea.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/C%C3%A1diz"},
+  {"id":"piran","city":"Piran","country":"Slovenia","image":"https://upload.wikimedia.org/wikipedia/commons/c/c1/Piran%2C_Slovenia%2C_Viewpoint.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Piran"},
+  {"id":"sibiu","city":"Sibiu","country":"Romania","image":"https://upload.wikimedia.org/wikipedia/commons/c/cd/Hermannstadt_Romania%2C_the_Small_Plaza.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Sibiu"},
+  {"id":"mostar","city":"Mostar","country":"Bosnia and Herzegovina","image":"https://upload.wikimedia.org/wikipedia/commons/4/45/Stari_Most_viewed_from_North.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Mostar"},
+  {"id":"nafplio","city":"Nafplio","country":"Greece","image":"https://upload.wikimedia.org/wikipedia/commons/a/ab/%CE%94%CE%B7%CE%BC%CE%B1%CF%81%CF%87%CE%B5%CE%AF%CE%BF_%CE%9D%CE%B1%CF%85%CF%80%CE%BB%CE%AF%CE%BF%CF%85%2C_Nafplio_Town_Hall.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Nafplio"},
+  {"id":"utrecht","city":"Utrecht","country":"Netherlands","image":"https://upload.wikimedia.org/wikipedia/commons/f/fc/Utrecht_%2816295236803%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Utrecht"},
+  {"id":"cork","city":"Cork","country":"Ireland","image":"https://upload.wikimedia.org/wikipedia/commons/9/92/Cork_City_Hall01_2009-04-30.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Cork"},
+  {"id":"plovdiv","city":"Plovdiv","country":"Bulgaria","image":"https://upload.wikimedia.org/wikipedia/commons/2/26/%D0%9F%D0%BB%D0%BE%D0%B2%D0%B4%D0%B8%D0%B2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Plovdiv"},
+  {"id":"lviv","city":"Lviv","country":"Ukraine","image":"https://upload.wikimedia.org/wikipedia/commons/1/16/%D0%9B%D0%B0%D1%82%D0%B8%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%BA%D0%B0%D1%84%D0%B5%D0%B4%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80_%28%D0%9B%D0%AC%D0%B2%D1%96%D0%B2%29_16.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Lviv"},
+  {"id":"tromso","city":"Tromsø","country":"Norway","image":"https://upload.wikimedia.org/wikipedia/commons/b/b0/Troms%C3%B8_sentrum_%285835702754%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Troms%C3%B8"},
+  {"id":"luang-prabang","city":"Luang Prabang","country":"Laos","image":"https://upload.wikimedia.org/wikipedia/commons/f/f7/Phou_si_Luang_Prabang_Laos_%E3%83%97%E3%83%BC%E3%82%B7%E3%83%BC%E3%81%AE%E4%B8%98_%E3%83%A9%E3%82%AA%E3%82%B9%E3%83%BB%E3%83%AB%E3%82%A2%E3%83%B3%E3%83%97%E3%83%A9%E3%83%96%E3%82%A1%E3%83%BC%E3%83%B3_DSCF6777.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Luang_Prabang"},
+  {"id":"istanbul","city":"Istanbul","country":"Türkiye","image":"https://upload.wikimedia.org/wikipedia/commons/c/cb/Historical_peninsula_and_modern_skyline_of_Istanbul.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Istanbul"},
+  {"id":"hoi-an","city":"Hoi An","country":"Vietnam","image":"https://upload.wikimedia.org/wikipedia/commons/0/01/Hoi_An_%28I%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/H%E1%BB%99i_An"},
+  {"id":"bishkek","city":"Bishkek","country":"Kyrgyzstan","image":"https://upload.wikimedia.org/wikipedia/commons/4/42/Bishkek_City%27s_business_center.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Bishkek"},
+  {"id":"udaipur","city":"Udaipur","country":"India","image":"https://upload.wikimedia.org/wikipedia/commons/6/6f/Evening_view%2C_City_Palace%2C_Udaipur.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Udaipur"},
+  {"id":"jaipur","city":"Jaipur","country":"India","image":"https://upload.wikimedia.org/wikipedia/commons/4/41/East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Jaipur"},
+  {"id":"kanazawa","city":"Kanazawa","country":"Japan","image":"https://upload.wikimedia.org/wikipedia/commons/2/23/%E6%9C%9B%E6%B9%96%E5%8F%B0%EF%BC%92.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Kanazawa"},
+  {"id":"sapporo","city":"Sapporo","country":"Japan","image":"https://upload.wikimedia.org/wikipedia/commons/5/54/SapporoCity_Skylines2020.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Sapporo"},
+  {"id":"taipei","city":"Taipei","country":"Taiwan","image":"https://upload.wikimedia.org/wikipedia/commons/e/ea/Taipei_Skyline_2022.06.29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Taipei"},
+  {"id":"george-town","city":"George Town","country":"Malaysia","image":"https://upload.wikimedia.org/wikipedia/commons/6/65/Skyline_of_George_Town%2C_Penang_at_night_Nov2024-29-17.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/George_Town%2C_Penang"},
+  {"id":"yogyakarta","city":"Yogyakarta","country":"Indonesia","image":"https://upload.wikimedia.org/wikipedia/commons/b/b8/Jogja_-_Tugu_Monument_%282025%29_-_img_06.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Yogyakarta"},
+  {"id":"kochi","city":"Kochi","country":"India","image":"https://upload.wikimedia.org/wikipedia/commons/8/8f/Kochi_Skyline.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Kochi"},
+  {"id":"almaty","city":"Almaty","country":"Kazakhstan","image":"https://upload.wikimedia.org/wikipedia/commons/6/65/Almaty_K%C3%B6k_T%C3%B6be.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Almaty"},
+  {"id":"samarkand","city":"Samarkand","country":"Uzbekistan","image":"https://upload.wikimedia.org/wikipedia/commons/8/8c/RegistanSquare_Samarkand.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Samarkand"},
+  {"id":"pokhara","city":"Pokhara","country":"Nepal","image":"https://upload.wikimedia.org/wikipedia/commons/9/9a/Pokhara_Valley.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Pokhara"},
+  {"id":"mandalay","city":"Mandalay","country":"Myanmar","image":"https://upload.wikimedia.org/wikipedia/commons/f/f1/Mandalay_-_The_worship_of_Buddha.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Mandalay"},
+  {"id":"vientiane","city":"Vientiane","country":"Laos","image":"https://upload.wikimedia.org/wikipedia/en/2/28/Vientiane_-_Patuxai_-_0003.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Vientiane"},
+  {"id":"kashgar","city":"Kashgar","country":"China","image":"https://upload.wikimedia.org/wikipedia/commons/7/7d/H%C3%ABytgah_Mosque%2C_Kashi_%2820230923100109%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Kashgar"},
+  {"id":"matsuyama","city":"Matsuyama","country":"Japan","image":"https://upload.wikimedia.org/wikipedia/commons/9/9f/Matsuyama_montage.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Matsuyama"},
+  {"id":"galle","city":"Galle","country":"Sri Lanka","image":"https://upload.wikimedia.org/wikipedia/commons/7/77/Galle_Fort.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Galle"},
+  {"id":"baku","city":"Baku","country":"Azerbaijan","image":"https://upload.wikimedia.org/wikipedia/commons/4/40/Baku_Montage.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Baku"},
+  {"id":"tashkent","city":"Tashkent","country":"Uzbekistan","image":"https://upload.wikimedia.org/wikipedia/en/f/f6/Nest_One_Tashkent.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Tashkent"},
+  {"id":"mexico-city","city":"Mexico City","country":"Mexico","image":"https://upload.wikimedia.org/wikipedia/commons/4/4f/Sobrevuelos_CDMX_HJ2A4913_%2825514321687%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Mexico_City"},
+  {"id":"new-orleans","city":"New Orleans","country":"United States","image":"https://upload.wikimedia.org/wikipedia/commons/c/cb/New_Orleans_from_the_Air_September_2019_-_Central_Business_District_Skyline_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/New_Orleans"},
+  {"id":"vancouver","city":"Vancouver","country":"Canada","image":"https://upload.wikimedia.org/wikipedia/commons/3/33/Skyline_of_Vancouver%2C_Canada.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Vancouver"},
+  {"id":"oaxaca","city":"Oaxaca","country":"Mexico","image":"https://upload.wikimedia.org/wikipedia/commons/b/bd/Oaxaqa_%2841%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Oaxaca"},
+  {"id":"quebec-city","city":"Québec City","country":"Canada","image":"https://upload.wikimedia.org/wikipedia/commons/a/a4/Quebec_City_skyline_from_L%C3%A9vis.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Quebec_City"},
+  {"id":"guadalajara","city":"Guadalajara","country":"Mexico","image":"https://upload.wikimedia.org/wikipedia/commons/3/38/Panor%C3%A1mica_Guadalajara_desde_edificio_Bansi_hacia_norte_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Guadalajara"},
+  {"id":"antigua-guatemala","city":"Antigua Guatemala","country":"Guatemala","image":"https://upload.wikimedia.org/wikipedia/commons/b/b6/Antigua_-_Arco.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Antigua_Guatemala"},
+  {"id":"san-cristobal","city":"San Cristóbal de las Casas","country":"Mexico","image":"https://upload.wikimedia.org/wikipedia/commons/a/a1/Montaje_de_San_Crist%C3%B3bal_de_Las_Casas.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/San_Crist%C3%B3bal_de_las_Casas"},
+  {"id":"havana","city":"Havana","country":"Cuba","image":"https://upload.wikimedia.org/wikipedia/commons/1/12/DJI_0197_crp_wiki.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Havana"},
+  {"id":"belize-city","city":"Belize City","country":"Belize","image":"https://upload.wikimedia.org/wikipedia/commons/e/ef/Belize_City_Montage.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Belize_City"},
+  {"id":"kingston","city":"Kingston","country":"Jamaica","image":"https://upload.wikimedia.org/wikipedia/commons/9/99/PortofKingston.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Kingston%2C_Jamaica"},
+  {"id":"st-johns","city":"St. John’s","country":"Antigua and Barbuda","image":"https://upload.wikimedia.org/wikipedia/commons/7/71/St_Johns_Antigua_2012.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/St._John%27s,_Antigua_and_Barbuda"},
+  {"id":"whitehorse","city":"Whitehorse","country":"Canada","image":"https://upload.wikimedia.org/wikipedia/commons/a/a5/Yukon_River_at_Whitehorse_-b.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Whitehorse"},
+  {"id":"charleston","city":"Charleston","country":"United States","image":"https://upload.wikimedia.org/wikipedia/commons/2/2e/East_Battery_Street_Charleston_Aug2010.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Charleston%2C_South_Carolina"},
+  {"id":"santa-fe","city":"Santa Fe","country":"United States","image":"https://upload.wikimedia.org/wikipedia/commons/8/8d/Palace_of_the_Governors.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Santa_Fe,_New_Mexico"},
+  {"id":"roseau","city":"Roseau","country":"Dominica","image":"https://upload.wikimedia.org/wikipedia/commons/d/d2/Roseau_Dominica.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Roseau"},
+  {"id":"cusco","city":"Cusco","country":"Peru","image":"https://upload.wikimedia.org/wikipedia/commons/d/d7/Vista_Calle_Suecia.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Cusco"},
+  {"id":"cartagena","city":"Cartagena","country":"Colombia","image":"https://upload.wikimedia.org/wikipedia/commons/3/30/Museo_Naval_del_Caribe.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Cartagena,_Colombia"},
+  {"id":"valparaiso","city":"Valparaíso","country":"Chile","image":"https://upload.wikimedia.org/wikipedia/commons/d/dd/Historic_Quarter_of_the_Seaport_City_of_Valpara%C3%ADso_04.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Valpara%C3%ADso"},
+  {"id":"salta","city":"Salta","country":"Argentina","image":"https://upload.wikimedia.org/wikipedia/commons/5/54/Panor%C3%A1mica_Ciudad_de_Salta.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Salta"},
+  {"id":"sucre","city":"Sucre","country":"Bolivia","image":"https://upload.wikimedia.org/wikipedia/commons/7/72/Sucre%2C_Capital_de_Bolivia.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Sucre"},
+  {"id":"arequipa","city":"Arequipa","country":"Peru","image":"https://upload.wikimedia.org/wikipedia/commons/2/20/Plaza_de_Armas%2C_Arequipa_2006.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Arequipa"},
+  {"id":"paraty","city":"Paraty","country":"Brazil","image":"https://upload.wikimedia.org/wikipedia/commons/b/be/Paraty_05.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Paraty"},
+  {"id":"punta-arenas","city":"Punta Arenas","country":"Chile","image":"https://upload.wikimedia.org/wikipedia/commons/a/a4/Montaje_Punta_Arenas.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Punta_Arenas"},
+  {"id":"cordoba","city":"Córdoba","country":"Argentina","image":"https://upload.wikimedia.org/wikipedia/commons/2/26/Cathedral_Main_Square.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/C%C3%B3rdoba%2C_Argentina"},
+  {"id":"paramaribo","city":"Paramaribo","country":"Suriname","image":"https://upload.wikimedia.org/wikipedia/commons/d/de/Paramaribo_city_collage.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Paramaribo"},
+  {"id":"merida-venezuela","city":"Mérida","country":"Venezuela","image":"https://upload.wikimedia.org/wikipedia/commons/5/5f/Merida_Venezuela.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/M%C3%A9rida,_M%C3%A9rida"},
+  {"id":"pucón","city":"Pucón","country":"Chile","image":"https://upload.wikimedia.org/wikipedia/commons/d/d3/Pucon_noviembre_2010.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Puc%C3%B3n"},
+  {"id":"cape-town","city":"Cape Town","country":"South Africa","image":"https://upload.wikimedia.org/wikipedia/commons/8/8d/Camps_bay_%2853460319478%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Cape_Town"},
+  {"id":"lalibela","city":"Lalibela","country":"Ethiopia","image":"https://upload.wikimedia.org/wikipedia/commons/a/aa/Lalibela%2C_san_giorgio%2C_esterno_24.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Lalibela"},
+  {"id":"zanzibar-city","city":"Zanzibar City","country":"Tanzania","image":"https://upload.wikimedia.org/wikipedia/commons/3/32/Malawi_Rd%2C_Zanzibar_Town%2C_Tanzania_-_panoramio.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Zanzibar_City"},
+  {"id":"dakar","city":"Dakar","country":"Senegal","image":"https://upload.wikimedia.org/wikipedia/commons/4/46/Dakar-Ind%C3%A9pendance.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Dakar"},
+  {"id":"windhoek","city":"Windhoek","country":"Namibia","image":"https://upload.wikimedia.org/wikipedia/commons/7/70/Christ_Church_in_Windhoek%2C_Namibia.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Windhoek"},
+  {"id":"lamu","city":"Lamu","country":"Kenya","image":"https://upload.wikimedia.org/wikipedia/commons/2/29/Lamu_Old_Town.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Lamu"},
+  {"id":"saint-louis","city":"Saint-Louis","country":"Senegal","image":"https://upload.wikimedia.org/wikipedia/commons/4/42/Island_of_Saint-Louis-113799.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Saint-Louis%2C_Senegal"},
+  {"id":"asmara","city":"Asmara","country":"Eritrea","image":"https://upload.wikimedia.org/wikipedia/commons/8/87/Asmara_Montage.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Asmara"},
+  {"id":"meknes","city":"Meknes","country":"Morocco","image":"https://upload.wikimedia.org/wikipedia/commons/2/29/Bab_Mansour_in_Meknes1732.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Meknes"},
+  {"id":"kigali","city":"Kigali","country":"Rwanda","image":"https://upload.wikimedia.org/wikipedia/commons/2/2d/High_Angle_View_Of_Kigali_City_Street_on_November_29%2C_2018._Emmanuel_Kwizera.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Kigali"},
+  {"id":"maseru","city":"Maseru","country":"Lesotho","image":"https://upload.wikimedia.org/wikipedia/commons/2/29/Maseru_City_CBD.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Maseru"},
+  {"id":"antananarivo","city":"Antananarivo","country":"Madagascar","image":"https://upload.wikimedia.org/wikipedia/commons/b/b5/Lake_Anosy%2C_Central_Antananarivo%2C_Capital_of_Madagascar%2C_Photo_by_Sascha_Grabow.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Antananarivo"},
+  {"id":"mombasa","city":"Mombasa","country":"Kenya","image":"https://upload.wikimedia.org/wikipedia/commons/f/f0/Mombasa_Island.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Mombasa"},
+  {"id":"mbour","city":"M’Bour","country":"Senegal","image":"https://upload.wikimedia.org/wikipedia/commons/4/4a/PICT0466_Senegal_Mbour_retour_de_peche_rwk.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Mbour"},
+  {"id":"victoria-seychelles","city":"Victoria","country":"Seychelles","image":"https://upload.wikimedia.org/wikipedia/commons/f/f0/Victoria_clock_tower.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Victoria%2C_Seychelles"},
+  {"id":"nairobi","city":"Nairobi","country":"Kenya","image":"https://upload.wikimedia.org/wikipedia/commons/b/be/Nairobi_skyline_from_Gem_Hotel.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Nairobi"},
+  {"id":"melbourne","city":"Melbourne","country":"Australia","image":"https://upload.wikimedia.org/wikipedia/commons/7/74/Melbourne_skyline_sor.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Melbourne"},
+  {"id":"queenstown","city":"Queenstown","country":"New Zealand","image":"https://upload.wikimedia.org/wikipedia/commons/c/c9/Queenstown_1_%288168013172%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Queenstown%2C_New_Zealand"},
+  {"id":"hobart","city":"Hobart","country":"Australia","image":"https://upload.wikimedia.org/wikipedia/commons/e/e4/Franklin_Wharf_2015_b_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Hobart"},
+  {"id":"dunedin","city":"Dunedin","country":"New Zealand","image":"https://upload.wikimedia.org/wikipedia/commons/5/57/Dunedin-Nueva_Zelanda01.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Dunedin"},
+  {"id":"apia","city":"Apia","country":"Samoa","image":"https://upload.wikimedia.org/wikipedia/en/a/a8/WS-apia-regierg.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Apia"},
+  {"id":"port-vila","city":"Port Vila","country":"Vanuatu","image":"https://upload.wikimedia.org/wikipedia/commons/e/e8/Port_Vila_aerial.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Port_Vila"},
+  {"id":"launceston","city":"Launceston","country":"Australia","image":"https://upload.wikimedia.org/wikipedia/commons/b/b7/Launie_%28cropped%29_b.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Launceston%2C_Tasmania"},
+  {"id":"noumea","city":"Nouméa","country":"New Caledonia","image":"https://upload.wikimedia.org/wikipedia/commons/2/27/View_over_Noumea.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Noum%C3%A9a"},
+  {"id":"longyearbyen","city":"Longyearbyen","country":"Svalbard","image":"https://upload.wikimedia.org/wikipedia/commons/0/06/Longyearbyen-spisshus-2022.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original","sourcePage":"https://en.wikipedia.org/wiki/Longyearbyen"},
+] as const;
 
-export const imageVerification = Object.entries(destinationImages).map(([id, reference]) => ({
+const fixedImageIds = new Set(fixedImageRecords.map(({ id }) => id));
+const fixedImageUrls = new Set(fixedImageRecords.map(({ image }) => image));
+if (fixedImageRecords.length !== 100 || fixedImageIds.size !== 100 || fixedImageUrls.size !== 100) {
+  throw new Error('WORLD RANDOM image map must contain 100 unique city records and image URLs.');
+}
+
+export const destinationImages: Record<string, ImageReference> = Object.fromEntries(
+  fixedImageRecords.map(({ id, ...reference }) => [id, reference]),
+) as Record<string, ImageReference>;
+
+export const imageVerification = fixedImageRecords.map(({ id, ...reference }) => ({
   id,
-  city: reference.city,
-  country: reference.country,
+  ...reference,
   status: 'explicit-fixed-reference' as const,
-  image: reference.image,
-  sourcePage: reference.sourcePage,
 }));
